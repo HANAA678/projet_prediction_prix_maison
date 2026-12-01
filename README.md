@@ -1,7 +1,7 @@
 # 🏠 Prédiction Prix Maison — Régression Linéaire
-> 50 000 maisons • 18 features • R² = 99.8% • 100% CPU
+> 50 000 maisons • 18 features • R² = 0.78 • MAE ≈ 205 000 • 100% CPU
 
-## 📁 Structure
+##  Structure
 ```
 house_price_v2/
 ├── data/
@@ -13,35 +13,37 @@ house_price_v2/
 └── requirements.txt
 ```
 
-## 🚀 Lancement (3 commandes)
+## Lancement (3 commandes)
 ```bash
 pip install -r requirements.txt
 python train.py      # ~30 secondes sur CPU
 python app.py        # Ouvre http://localhost:7860
 ```
 
-## 📊 Performances
-| Métrique          | Valeur     |
-|-------------------|------------|
-| R²                | **99.8%**  |
-| MAE               | ~16 000    |
-| RMSE              | ~20 000    |
-| Cross-val (5-fold)| 0.998 ± 0.0002 |
+## Performances (jeu de test)
+| Métrique | Valeur |
+|---|---|
+| R² | 0.783 |
+| MAE | ≈ 205 000 |
+| RMSE | à compléter |
+| Cross-val (5-fold) | à compléter |
 
-## 🧠 Pipeline complet
+![Analyse du modèle](resultats/analyse_modele.png)
+
+## Pipeline complet
 ```
 Données brutes (18 features)
     ↓ StandardScaler        → colonnes numériques
     ↓ OneHotEncoder         → location (premium/medium/low)
     ↓ OrdinalEncoder        → income_level (low < mid < high)
-    ↓ Ridge Regression (α=1)
+    ↓ Ridge Regression
     → Prix estimé
 ```
 
-## 📌 Features utilisées
+##  Features utilisées
 | Feature | Type | Description |
 |---|---|---|
-| area | Numérique | Surface en m² (dominant !) |
+| area | Numérique | Surface en m² (variable dominante) |
 | bedrooms / bathrooms / floors | Numérique | Nombre de pièces |
 | age | Numérique | Âge de la maison |
 | distance | Numérique | Distance du centre (km) |
@@ -50,3 +52,7 @@ Données brutes (18 features)
 | garage / parking / garden ... | Binaire (0/1) | Équipements |
 | location | Catégoriel | premium / medium / low |
 | income_level | Ordinal | low < mid < high |
+
+## ⚠️ Limites et améliorations
+- Le modèle linéaire sous-estime les prix élevés (> 2 M), visible sur le graphique Réel vs Prédit.
+- Pistes : transformation `log(price)`, modèles à arbres (Random Forest, Gradient Boosting), interactions entre variables (ex. `area × location`).
